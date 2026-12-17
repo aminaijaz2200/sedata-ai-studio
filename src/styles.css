@@ -12,14 +12,14 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 
 /*
- * Sedata.AI design system — light and midnight dark themes, switched through semantic tokens.
+ * Sedata.AI design system — light and deep-slate dark themes, switched through semantic tokens.
  *
- * Brand:   "Indigo Signal" — indigo #5136e8 (primary, light) / #8b7bff (primary, dark),
- *          ink #14122b, mist #f5f4ff, lilac #c9c2fa borders and glow.
- * Surface: light = mist #f5f4ff with white cards; dark = #14122b with glass-like
- *          cards and indigo light bleeding in from the corners.
- * Nodes:   input = sky, agent = indigo, tool = teal, condition = amber, output = magenta.
- * Status:  waiting = slate, running = indigo, completed = green, failed = red.
+ * Brand:   "Purple Haze" — violet #5A3B8C (primary, light) / lavender #9A8CDB (primary, dark),
+ *          ink #0E0B1D, warm coral #F2643D (AI moments only).
+ * Surface: light = lavender-white #FAF9FD with white cards; dark = ink #0E0B1D with a three-step
+ *          surface ladder (page, card #17122B, raised #1F1838). Borders over shadows.
+ * Nodes:   input = sky, agent = violet, tool = teal, condition = amber, output = magenta.
+ * Status:  waiting = slate, running = amber, completed = green, failed = red.
  * All colours use oklch. Every token is registered in @theme inline so it becomes a utility
  * (bg-node-agent, text-status-failed, ...). Always write class names in full — Tailwind cannot
  * see class names assembled at runtime.
@@ -30,7 +30,7 @@
 @theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display:
-    "Inter Variable", "Helvetica Neue", Helvetica, ui-sans-serif, system-ui, sans-serif;
+    "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -114,160 +114,143 @@
 :root {
   --radius: 0.75rem;
 
-  --background: #f5f4ff; /* #FAFAF7 */
-  --foreground: #14122b; /* #0F172A */
+  --background: #faf9fd; /* #FAFAF7 */
+  --foreground: #0e0b1d; /* #0F172A */
   --card: #ffffff;
-  --card-foreground: #14122b;
+  --card-foreground: #0e0b1d;
   --popover: #ffffff;
-  --popover-foreground: #14122b;
-  --primary: #5136e8;
+  --popover-foreground: #0e0b1d;
+  --primary: #5a3b8c;
   --primary-foreground: #ffffff;
-  --secondary: #ece9fd;
-  --secondary-foreground: #2a2370;
-  --muted: #efeefc;
-  --muted-foreground: #6b66a0;
-  --subtle: #f0eefe;
-  --accent: #ece9fd;
-  --accent-foreground: #2a2370;
+  --secondary: #efebf8;
+  --secondary-foreground: #2a1e4d;
+  --muted: #f3f0f9;
+  --muted-foreground: #5b5775;
+  --subtle: #f6f4fb;
+  --accent: #efebf8;
+  --accent-foreground: #2a1e4d;
   --destructive: oklch(0.51 0.2 27);
   --destructive-foreground: oklch(0.99 0.003 250);
-  --border: #d6d1fb;
-  --input: #b9b1f0;
-  --ring: #8b7bff;
+  --border: #e6e1f1;
+  --input: #d9d2ea;
+  --ring: #7a5bc0;
 
-  --coral: oklch(0.78 0.11 292);
+  --coral: oklch(0.67 0.185 38); /* #F2643D */
   --coral-foreground: oklch(0.21 0.035 265); /* ink on coral keeps AA contrast */
-  --coral-ink: oklch(0.45 0.19 285); /* coral for text on light surfaces */
+  --coral-ink: oklch(0.5 0.17 36); /* coral for text on light surfaces */
 
-  --node-input: oklch(0.5 0.09 225);
-  --node-agent: #5136e8;
-  --node-tool: oklch(0.5 0.1 170);
+  --node-input: oklch(0.49 0.12 238);
+  --node-agent: #5a3b8c;
+  --node-tool: oklch(0.5 0.095 186);
   --node-condition: oklch(0.56 0.15 55);
   --node-output: oklch(0.55 0.2 350);
 
   --status-waiting: oklch(0.5 0.025 258);
-  --status-running: oklch(0.5 0.22 280);
+  --status-running: oklch(0.53 0.15 50);
   --status-completed: oklch(0.47 0.12 152);
   --status-failed: oklch(0.51 0.2 27);
 
-  --chart-1: #5136e8;
+  --chart-1: #5a3b8c;
   --chart-2: oklch(0.58 0.11 183);
-  --chart-3: oklch(0.78 0.11 292);
+  --chart-3: oklch(0.67 0.185 38);
   --chart-4: oklch(0.55 0.2 350);
   --chart-5: oklch(0.7 0.16 68);
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #14122b;
-  --sidebar-primary: #5136e8;
+  --sidebar-foreground: #0e0b1d;
+  --sidebar-primary: #5a3b8c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ece9fd;
-  --sidebar-accent-foreground: #2a2370;
-  --sidebar-border: #d6d1fb;
-  --sidebar-ring: #8b7bff;
+  --sidebar-accent: #efebf8;
+  --sidebar-accent-foreground: #2a1e4d;
+  --sidebar-border: #e6e1f1;
+  --sidebar-ring: #7a5bc0;
 
-  --auth-panel: #0d0b20;
-  --auth-panel-foreground: #f1efff;
+  --auth-panel: #150f2b;
+  --auth-panel-foreground: #f4f1fb;
   --node-condition-ink: oklch(0.52 0.13 62);
   --on-status: oklch(1 0 0);
-  --canvas-dot: #d9d4fb;
-  --canvas-edge: #9d90f5;
-  --skeleton-highlight: #f3f1ff;
+  --canvas-dot: #ddd6ee;
+  --canvas-edge: #b3a8d3;
+  --skeleton-highlight: #f1edf9;
   --ai-shine: oklch(1 0 0 / 0.24);
 
-  --page-gradient:
-    radial-gradient(60% 50% at 18% 108%, #c9c2fa70, transparent 72%),
-    radial-gradient(55% 45% at 100% 0%, #5136e81a, transparent 70%);
-  --sidebar-gradient: linear-gradient(180deg, #ffffff, #ebe8fd);
-  --btn-gradient: linear-gradient(135deg, #6a52f0 0%, #5136e8 55%, #3b25b8 100%);
-  --card-gradient: linear-gradient(160deg, #5136e80a, transparent 55%);
-
   --app-shadow-card:
-    0 1px 2px 0 #2a23700d, 0 1px 3px 0 #2a23700d;
+    0 1px 2px 0 #2a1e4d0d, 0 1px 3px 0 #2a1e4d0d;
   --app-shadow-raised:
-    0 8px 20px -6px #5136e826, 0 2px 4px -2px #2a237014;
+    0 8px 20px -6px #5a3b8c26, 0 2px 4px -2px #2a1e4d14;
   --app-shadow-float:
-    0 30px 60px -20px #5136e840, 0 10px 20px -10px #2a23701f;
+    0 30px 60px -20px #5a3b8c40, 0 10px 20px -10px #2a1e4d1f;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #14122b;
-  --foreground: #f1efff;
-  --card: #1d1a4299;
-  --card-foreground: #f1efff;
-  --popover: #26225a;
-  --popover-foreground: #f1efff;
-  --primary: #8b7bff;
-  --primary-foreground: #14122b;
-  --secondary: #2a2650;
-  --secondary-foreground: #dcd7ff;
-  --muted: #221f48;
-  --muted-foreground: #a9a3d6;
-  --subtle: #0f0d22;
-  --accent: #2a2370;
-  --accent-foreground: #f1efff;
+  --background: #0e0b1d;
+  --foreground: #f1eefa;
+  --card: #17122b;
+  --card-foreground: #f1eefa;
+  --popover: #1b1533;
+  --popover-foreground: #f1eefa;
+  --primary: #9a8cdb;
+  --primary-foreground: #0e0b1d;
+  --secondary: #251b45;
+  --secondary-foreground: #e4def7;
+  --muted: #1f1838;
+  --muted-foreground: #a9a3c4;
+  --subtle: #120e24;
+  --accent: #2a1e4d;
+  --accent-foreground: #f1eefa;
   --destructive: oklch(0.7 0.16 27);
   --destructive-foreground: oklch(0.17 0.035 27);
-  --border: #2a2650;
-  --input: #3a3278;
-  --ring: #a396ff;
+  --border: #2c2350;
+  --input: #3a2e66;
+  --ring: #a596e6;
 
-  --coral: oklch(0.8 0.1 292);
+  --coral: oklch(0.73 0.15 38);
   --coral-foreground: oklch(0.17 0.035 265);
-  --coral-ink: oklch(0.8 0.1 292);
+  --coral-ink: oklch(0.76 0.13 38);
 
-  --node-input: oklch(0.76 0.09 225);
-  --node-agent: #a396ff;
-  --node-tool: oklch(0.74 0.12 170);
+  --node-input: oklch(0.73 0.12 238);
+  --node-agent: #a596e6;
+  --node-tool: oklch(0.7 0.11 186);
   --node-condition: oklch(0.78 0.14 55);
   --node-condition-ink: oklch(0.82 0.12 62);
   --on-status: oklch(0.16 0.02 265);
   --node-output: oklch(0.76 0.15 350);
 
   --status-waiting: oklch(0.7 0.025 258);
-  --status-running: oklch(0.76 0.14 285);
+  --status-running: oklch(0.79 0.14 50);
   --status-completed: oklch(0.72 0.13 152);
   --status-failed: oklch(0.72 0.17 27);
 
-  --chart-1: #a396ff;
+  --chart-1: #a596e6;
   --chart-2: oklch(0.7 0.11 186);
   --chart-3: oklch(0.73 0.15 38);
   --chart-4: oklch(0.76 0.15 350);
   --chart-5: oklch(0.79 0.14 50);
 
-  --sidebar: #0f0d22;
-  --sidebar-foreground: #f1efff;
-  --sidebar-primary: #8b7bff;
-  --sidebar-primary-foreground: #14122b;
-  --sidebar-accent: #2a2650;
-  --sidebar-accent-foreground: #dcd7ff;
-  --sidebar-border: #2a2650;
-  --sidebar-ring: #a396ff;
+  --sidebar: #120e24;
+  --sidebar-foreground: #f1eefa;
+  --sidebar-primary: #9a8cdb;
+  --sidebar-primary-foreground: #0e0b1d;
+  --sidebar-accent: #251b45;
+  --sidebar-accent-foreground: #e4def7;
+  --sidebar-border: #2c2350;
+  --sidebar-ring: #a596e6;
 
-  --auth-panel: #14122b;
-  --auth-panel-foreground: #f1efff;
-  --canvas-dot: #2a2650;
-  --canvas-edge: #6a58e8;
-  --skeleton-highlight: #2a2650;
+  --auth-panel: #0a0814;
+  --auth-panel-foreground: #f4f1fb;
+  --canvas-dot: #2c2350;
+  --canvas-edge: #5a4c94;
+  --skeleton-highlight: #2a2150;
   --ai-shine: oklch(1 0 0 / 0.12);
-
-  --page-gradient:
-    radial-gradient(42% 38% at 100% 0%, #b8aefc59, transparent 70%),
-    radial-gradient(48% 42% at 22% 108%, #c9c2fa99, transparent 72%),
-    radial-gradient(75% 62% at 8% 100%, #5136e8a6, transparent 70%),
-    radial-gradient(55% 50% at 100% 25%, #3b25b899, transparent 70%),
-    linear-gradient(180deg, #14122b 0%, #0d0b20 100%);
-  --sidebar-gradient: linear-gradient(180deg, #0f0d22 0%, #231f55 100%);
-  --btn-gradient: linear-gradient(135deg, #ddd8fc 0%, #a396ff 55%, #7a66f5 100%);
-  --card-gradient: linear-gradient(160deg, #5136e82e, transparent 55%);
 
   --app-shadow-card:
     0 0 0 1px #ffffff08, inset 0 1px 0 #ffffff0d;
   --app-shadow-raised:
     0 10px 30px -10px #000000a0, 0 0 0 1px #ffffff0a;
   --app-shadow-float:
-    0 40px 80px -20px #000000c0, 0 0 40px -10px #8b7bff33;
+    0 40px 80px -20px #000000c0, 0 0 40px -10px #9a8cdb33;
 }
 
 @layer base {
@@ -282,8 +265,6 @@
 
   body {
     background-color: var(--color-background);
-    background-image: var(--page-gradient);
-    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
@@ -322,14 +303,7 @@
     background-color: var(--color-subtle);
   }
 
-  .sidebar-surface {
-    background-color: var(--color-sidebar);
-    background-image: var(--sidebar-gradient);
-  }
-
   .motion-card {
-    background-image: var(--card-gradient);
-    backdrop-filter: blur(14px);
     transition:
       transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 240ms ease,
@@ -345,119 +319,117 @@
   }
 
   /*
-   * Landing hero: an indigo and lilac aurora behind the headline, with a dot grid that fades out.
+   * Landing hero: a violet and coral aurora behind the headline, with a dot grid that fades out.
    * The hero section is `isolate`d so these sit above the page background, not behind it.
    */
   .hero-aura {
     transform-origin: 75% 20%;
     will-change: transform, opacity;
     background-image:
-      radial-gradient(50% 60% at 80% 25%, #7a66f580, transparent 70%),
-      radial-gradient(35% 45% at 5% 90%, #c9c2fa40, transparent 70%),
-      radial-gradient(40% 40% at 40% -5%, #5136e84d, transparent 70%);
+      radial-gradient(50% 60% at 80% 25%, #8b7cc780, transparent 70%),
+      radial-gradient(35% 45% at 5% 90%, #f2643d40, transparent 70%),
+      radial-gradient(40% 40% at 40% -5%, #5a3b8c4d, transparent 70%);
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
   .dark .hero-aura {
     background-image:
-      radial-gradient(50% 60% at 80% 25%, #8b7bffb3, transparent 70%),
-      radial-gradient(35% 45% at 5% 90%, #c9c2fa50, transparent 70%),
-      radial-gradient(40% 40% at 40% -5%, #5136e899, transparent 70%);
+      radial-gradient(50% 60% at 80% 25%, #7a5bc0b3, transparent 70%),
+      radial-gradient(35% 45% at 5% 90%, #f2643d50, transparent 70%),
+      radial-gradient(40% 40% at 40% -5%, #5a3b8c99, transparent 70%);
   }
 
   .hero-grid {
-    background-image: radial-gradient(#5136e833 1px, transparent 1px);
+    background-image: radial-gradient(#5a3b8c33 1px, transparent 1px);
     background-size: 26px 26px;
     mask-image: radial-gradient(70% 60% at 60% 30%, #000 20%, transparent 75%);
   }
 
   .dark .hero-grid {
-    background-image: radial-gradient(#8b7bff40 1px, transparent 1px);
+    background-image: radial-gradient(#9a8cdb40 1px, transparent 1px);
   }
 
-  /* A card framed by a lilac-to-indigo rim light, floating on a soft glow. */
+  /* A card framed by a violet-to-coral rim light, floating on a soft glow. */
   .hero-frame {
     border-color: transparent;
     background:
       linear-gradient(var(--card), var(--card)) padding-box,
-      linear-gradient(135deg, #7a66f5, #e3defc 35%, #c9c2fa) border-box;
+      linear-gradient(135deg, #8b7cc7, #e9e4f7 35%, #f2643d) border-box;
     box-shadow:
-      0 40px 80px -30px #5136e866,
-      0 0 80px -20px #7a66f566;
+      0 40px 80px -30px #5a3b8c66,
+      0 0 80px -20px #8b7cc766;
   }
 
   .dark .hero-frame {
     background:
-      linear-gradient(#1d1a42e6, #1d1a42e6) padding-box,
-      linear-gradient(135deg, #8b7bff, #3a3278 40%, #c9c2fa) border-box;
+      linear-gradient(#17122be6, #17122be6) padding-box,
+      linear-gradient(135deg, #9a8cdb, #3a2e66 40%, #f2643d) border-box;
     box-shadow:
       0 40px 100px -30px #000,
-      0 0 100px -20px #7a66f580;
+      0 0 100px -20px #8b7cc780;
   }
 
-  /* Pill with a lilac-to-indigo hairline. */
+  /* Pill with a violet-to-coral hairline. */
   .chip-gradient {
     border-color: transparent;
     background:
       linear-gradient(var(--card), var(--card)) padding-box,
-      linear-gradient(90deg, #7a66f5, #c9c2fa) border-box;
+      linear-gradient(90deg, #8b7cc7, #f2643d) border-box;
   }
 
   /* Headline accent. Both ends clear 4.5:1 on their page background. */
   .text-gradient-brand {
-    background: linear-gradient(95deg, #5136e8 0%, #6a52f0 45%, #3b25b8 100%);
+    background: linear-gradient(95deg, #5a3b8c 0%, #7b4fc4 45%, #b83b85 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .dark .text-gradient-brand {
-    background: linear-gradient(95deg, #ddd8fc 0%, #8b7bff 40%, #b8aefc 100%);
+    background: linear-gradient(95deg, #b3a6f0 0%, #9a8cdb 40%, #f59a7c 100%);
     -webkit-background-clip: text;
     background-clip: text;
   }
 
-  /* Dark call-to-action panels: an aurora of blue and coral on midnight. */
+  /* Dark call-to-action panels: an aurora of violet and coral on deep ink. */
   .panel-aurora {
     background:
-      radial-gradient(90% 80% at 100% 100%, #5136e8, transparent 65%),
-      radial-gradient(60% 60% at 0% 0%, #5136e840, transparent 70%),
-      radial-gradient(50% 50% at 0% 100%, #c9c2fa33, transparent 60%), var(--auth-panel);
+      radial-gradient(80% 120% at 100% 0%, #5a3b8c, transparent 60%),
+      radial-gradient(60% 100% at 0% 100%, #f2643d55, transparent 60%), var(--auth-panel);
   }
 
   .dark .panel-aurora {
     background:
-      radial-gradient(90% 80% at 100% 100%, #5136e8, transparent 65%),
-      radial-gradient(60% 60% at 0% 0%, #5136e840, transparent 70%),
-      radial-gradient(50% 50% at 0% 100%, #c9c2fa26, transparent 60%), var(--auth-panel);
+      radial-gradient(80% 120% at 100% 0%, #5a3b8c, transparent 60%),
+      radial-gradient(60% 100% at 0% 100%, #f2643d40, transparent 60%), var(--auth-panel);
   }
 
-  /* Primary buttons: a faint top sheen and a blue glow, like a lit glass key. */
+  /* Primary buttons: a faint top sheen and a violet glow, like a lit glass key. */
   .btn-sheen {
-    background-image: linear-gradient(180deg, #ffffff26, #ffffff00 60%), var(--btn-gradient);
+    background-image: linear-gradient(180deg, #ffffff26, #ffffff00 60%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 6px 16px -6px #5136e880;
+      0 6px 16px -6px #5a3b8c80;
   }
 
   .dark .btn-sheen {
     box-shadow:
       inset 0 1px 0 #ffffff55,
-      0 6px 24px -6px #8b7bff66;
+      0 6px 24px -6px #9a8cdb66;
   }
 
   /* Numbered step badges. */
   .badge-brand {
-    background-image: linear-gradient(135deg, #6a52f0, #5136e8);
-    box-shadow: 0 8px 20px -6px #5136e8aa;
+    background-image: linear-gradient(135deg, #7b4fc4, #5a3b8c);
+    box-shadow: 0 8px 20px -6px #5a3b8caa;
   }
 
   .dark .badge-brand {
-    background-image: linear-gradient(135deg, #ddd8fc, #7a66f5);
+    background-image: linear-gradient(135deg, #b3a6f0, #8b7cc7);
   }
 
   .step-number {
-    background: linear-gradient(180deg, #7a66f566, transparent);
+    background: linear-gradient(180deg, #8b7cc766, transparent);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -656,46 +628,6 @@
   --error-text: oklch(0.45 0.19 27);
 }
 
-/*
- * Page transitions. Content eases in when you move between pages: the page fades in and its
- * top-level blocks (header, stat row, cards) rise one after another. Only the animation's start
- * is defined, so nothing is left transformed afterwards and fixed or sticky children keep working.
- */
-@keyframes page-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes page-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .page-enter {
-    animation: page-fade 240ms ease-out backwards;
-  }
-
-  .page-enter > .mx-auto > * {
-    animation: page-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  .page-enter > .mx-auto > :nth-child(2) {
-    animation-delay: 70ms;
-  }
-  .page-enter > .mx-auto > :nth-child(3) {
-    animation-delay: 140ms;
-  }
-  .page-enter > .mx-auto > :nth-child(4) {
-    animation-delay: 210ms;
-  }
-  .page-enter > .mx-auto > :nth-child(n + 5) {
-    animation-delay: 280ms;
-  }
-}
-
 @keyframes node-in {
   from {
     opacity: 0;
@@ -721,10 +653,10 @@
 @keyframes status-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 oklch(0.5 0.22 280 / 0.45);
+    box-shadow: 0 0 0 0 oklch(0.66 0.16 62 / 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px oklch(0.5 0.22 280 / 0);
+    box-shadow: 0 0 0 6px oklch(0.66 0.16 62 / 0);
   }
 }
 
