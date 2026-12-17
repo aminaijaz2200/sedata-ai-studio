@@ -17,7 +17,6 @@ import {
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { Brand } from "@/components/brand";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ReadOnlyFlow } from "@/components/workflow/read-only-flow";
 import type { Template } from "@/domain/types";
@@ -196,7 +195,7 @@ export function LandingPage() {
   const audienceTemplates = templates.filter((template) => template.audience === audience);
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="page-enter min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-10">
           <Brand to="/" />
@@ -215,7 +214,6 @@ export function LandingPage() {
             </a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <ThemeToggle />
             <Button asChild variant="ghost" size="sm">
               <Link to="/login">Log in</Link>
             </Button>

@@ -27,7 +27,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { useLogout, useResetDemo, useSession } from "@/hooks/use-data";
 import { initials } from "@/lib/format";
@@ -219,8 +218,8 @@ function UserMenu() {
 
 function ShellSkeleton() {
   return (
-    <div className="flex min-h-dvh bg-background" role="status" aria-label="Loading your workspace">
-      <div className="hidden w-[248px] border-r border-border bg-card p-5 lg:block">
+    <div className="flex min-h-dvh" role="status" aria-label="Loading your workspace">
+      <div className="hidden w-[248px] border-r border-border sidebar-surface p-5 lg:block">
         <Skeleton className="h-8 w-32" />
         <Skeleton className="mt-8 h-9 w-full" />
         <div className="mt-8 space-y-3">
@@ -248,6 +247,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const session = useSession();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.href });
+  // Only the path (not ?tab=...) restarts the page-enter animation.
+  const routeKey = useRouterState({ select: (state) => state.location.pathname });
   const editor = useRouterState({
     select: (state) => state.location.pathname.startsWith("/workflow/"),
   });
@@ -273,7 +274,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (!mounted || session.isPending || !session.data) return <ShellSkeleton />;
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="min-h-dvh">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-raised"
@@ -282,7 +283,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </a>
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-card lg:block",
+          "fixed inset-y-0 left-0 z-30 hidden border-r border-border sidebar-surface lg:block",
           editor ? "w-16" : "w-[248px]",
         )}
       >
@@ -323,12 +324,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Sparkles /> New workflow
               </Link>
             </Button>
-            <ThemeToggle />
             <UserMenu />
           </div>
         </header>
         <main id="main" tabIndex={-1} className="outline-none">
-          {children}
+          <div key={routeKey} className="page-enter">
+            {children}
+          </div>
         </main>
       </div>
     </div>

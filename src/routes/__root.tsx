@@ -15,7 +15,11 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "../components/theme-provider";
 import { Toaster } from "../components/ui/sonner";
 import { TooltipProvider } from "../components/ui/tooltip";
-import { themeInitScript, THEME_COLORS } from "../lib/theme";
+import { THEME_COLORS } from "../lib/theme";
+
+// Runs before first paint: the app is light-only, so drop any dark class left by an older visit.
+const lightOnlyScript =
+  'document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";';
 
 function NotFoundComponent() {
   return (
@@ -91,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Create, run and monitor helpful AI agent workflows without code.",
       },
       { name: "author", content: "Sedata.AI" },
-      { name: "color-scheme", content: "light dark" },
+      { name: "color-scheme", content: "light" },
       { name: "theme-color", content: THEME_COLORS.light },
       { property: "og:title", content: "Sedata.AI" },
       {
@@ -108,8 +112,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
-    // Sets the theme before first paint so there is no flash of the wrong colours.
-    scripts: [{ children: themeInitScript }],
+    // Keeps the page light before first paint so there is no flash of the wrong colours.
+    scripts: [{ children: lightOnlyScript }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
