@@ -154,7 +154,7 @@ export function AgentsPage() {
               <Card
                 as="li"
                 key={agent.id}
-                className={cn("flex flex-col p-5", !agent.active && "bg-muted/40")}
+                className={cn("motion-card flex flex-col p-5", !agent.active && "bg-muted/40")}
               >
                 <div className="flex items-start gap-3">
                   <AgentAvatar name={agent.name} color={agent.color} size="md" />

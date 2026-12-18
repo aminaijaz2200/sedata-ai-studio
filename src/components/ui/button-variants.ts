@@ -6,10 +6,13 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: "btn-sheen bg-primary text-primary-foreground hover:bg-primary/90",
-        coral: "bg-coral text-coral-foreground shadow-sm hover:bg-coral/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline: "border border-input bg-card shadow-xs hover:bg-muted hover:text-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+        coral: "bg-coral text-coral-foreground shadow-sm hover:bg-coral/90 motion-safe:hover:-translate-y-0.5",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 motion-safe:hover:-translate-y-0.5",
+        outline:
+          "border border-input bg-card shadow-xs hover:bg-muted hover:text-foreground motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm",
+        secondary:
+          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 motion-safe:hover:-translate-y-0.5",
         ghost: "hover:bg-muted hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

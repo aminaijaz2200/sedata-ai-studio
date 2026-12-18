@@ -180,7 +180,7 @@ function TemplateCard({
   );
 
   return (
-    <Card as="li" className="flex flex-col overflow-hidden">
+    <Card as="li" className="motion-card flex flex-col overflow-hidden">
       <div className="group relative h-40 overflow-hidden border-b border-border">
         <div className="pointer-events-none h-full" aria-hidden="true" inert>
           <ReadOnlyFlow

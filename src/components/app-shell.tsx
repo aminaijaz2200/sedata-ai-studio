@@ -62,7 +62,7 @@ function NavLinks({ onNavigate, compact = false }: { onNavigate?: () => void; co
             aria-current={active ? "page" : undefined}
             {...(compact ? { "aria-label": label, title: label } : {})}
             className={cn(
-              "group flex h-9 items-center gap-3 rounded-lg text-sm font-medium transition-colors",
+              "nav-link group flex h-9 items-center gap-3 rounded-lg text-sm font-medium transition-[color,background-color,transform]",
               compact ? "w-10 justify-center" : "px-3",
               active
                 ? "bg-primary/8 text-primary"
@@ -248,6 +248,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const session = useSession();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.href });
+  const routeKey = useRouterState({ select: (state) => state.location.pathname });
   const editor = useRouterState({
     select: (state) => state.location.pathname.startsWith("/workflow/"),
   });
@@ -328,7 +329,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main" tabIndex={-1} className="outline-none">
-          {children}
+          <div key={routeKey} className="page-enter">
+            {children}
+          </div>
         </main>
       </div>
     </div>
